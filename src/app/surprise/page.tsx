@@ -405,7 +405,7 @@ Today is YOUR day. You deserve every beautiful thing this world has to offer, an
               Here&apos;s to you, to us, to forever, my BuBu 💕
             </p>
             <p className="font-inter text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              made by your DuDu • 2026 🌹
+              Made by Your DuDu • 2026 🌹
             </p>
 
             <div className="flex justify-center gap-4 mt-6 text-2xl">
