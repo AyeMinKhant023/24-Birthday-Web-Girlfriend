@@ -124,7 +124,7 @@ export default function LandingPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
             >
-              🎂 June 2026 · A Special Day 🎂
+              🎂 June 26 · A Special Day 🎂
             </motion.div>
 
             {/* Main heading */}
