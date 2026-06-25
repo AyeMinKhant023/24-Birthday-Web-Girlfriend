@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+:root {
+  --pink: #ff758f;
+  --pink-light: #ffb3c1;
+  --pink-dark: #c9184a;
+  --blue: #8ecae6;
+  --blue-light: #a2d2ff;
+  --blue-dark: #0077b6;
+  --white: #ffffff;
+  --white-soft: #f8f9fa;
+  --bg-dark: #070714;
+  --bg-mid: #12102e;
+  --glass-bg: rgba(255, 255, 255, 0.32);
+  --glass-border: rgba(255, 255, 255, 0.32);
+  --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-dark);
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ---- Glassmorphism ---- */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(80px) saturate(210%);
+  -webkit-backdrop-filter: blur(80px) saturate(210%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  padding: clamp(2rem, 5vw, 4rem);
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  will-change: transform, backdrop-filter;
+}
+
+.glass-btn {
+  background: rgba(255, 117, 143, 0.22);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 117, 143, 0.45);
+  border-radius: 50px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(255, 117, 143, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 117, 143, 0.35);
+  box-shadow: 0 0 40px rgba(255, 117, 143, 0.45), 0 0 80px rgba(162, 210, 255, 0.3);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ---- Fonts ---- */
+.font-playfair {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-dancing {
+  font-family: var(--font-dancing), cursive;
+}
+
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.015em;
+}
+
+
+/* ---- Gradient Text ---- */
+.text-gradient {
+  background: linear-gradient(135deg, var(--pink-light), var(--blue-light), var(--white));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-rose {
+  background: linear-gradient(135deg, var(--pink-light), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Background Gradient ---- */
+.bg-romantic {
+  background: radial-gradient(ellipse at top, #1c102a 0%, #0a0714 60%, #000000 100%);
+}
+
+.bg-romantic-2 {
+  background: radial-gradient(ellipse at center, #14122d 0%, #070614 60%, #000000 100%);
+}
+
+/* ---- Glow Effects ---- */
+.glow-rose {
+  box-shadow: 0 0 30px rgba(255, 117, 143, 0.4), 0 0 60px rgba(255, 117, 143, 0.15);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(162, 210, 255, 0.3);
+}
+
+/* ---- Flip Card ---- */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ---- Typewriter cursor ---- */
+.typewriter-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--pink);
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- Confetti particle ---- */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.15);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.1);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+.heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---- Timeline ---- */
+.timeline-line {
+  background: linear-gradient(to bottom, transparent, var(--pink), var(--blue), var(--pink-light), transparent);
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--pink), var(--blue));
+  border-radius: 3px;
+}
+
+/* ---- Canvas full screen ---- */
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
